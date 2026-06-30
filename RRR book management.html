@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RRR Book Management</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0F172A;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #D97706;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .container {
+      padding: 20px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px;
+    }
+    button {
+      background-color: #D97706;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #b45309;
+    }
+    .book-list {
+      margin-top: 20px;
+    }
+    .book-item {
+      background-color: #DCFCE7;
+      color: #000;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <header>📚 RRR Book Management System</header>
+  <div class="container">
+    <h2>Add a Book</h2>
+    <input type="text" id="title" placeholder="Book Title">
+    <input type="text" id="author" placeholder="Author">
+    <button onclick="addBook()">Add Book</button>
+
+    <h2>Book List</h2>
+    <div id="bookList" class="book-list"></div>
+  </div>
+
+  <script>
+    function getBooks() {
+      return JSON.parse(localStorage.getItem('books')) || [];
+    }
+
+    function saveBooks(books) {
+      localStorage.setItem('books', JSON.stringify(books));
+    }
+
+    function addBook() {
+      const title = document.getElementById('title').value;
+      const author = document.getElementById('author').value;
+      if(title && author) {
+        const books = getBooks();
+        books.push({title, author});
+        saveBooks(books);
+        displayBooks();
+        document.getElementById('title').value = '';
+        document.getElementById('author').value = '';
+      }
+    }
+
+    function deleteBook(index) {
+      const books = getBooks();
+      books.splice(index, 1);
+      saveBooks(books);
+      displayBooks();
+    }
+
+    function displayBooks() {
+      const books = getBooks();
+      const bookList = document.getElementById('bookList');
+      bookList.innerHTML = '';
+      books.forEach((book, index) => {
+        bookList.innerHTML += `
+          <div class="book-item">
+            <strong>${book.title}</strong> by ${book.author}
+            <button onclick="deleteBook(${index})">Delete</button>
+          </div>
+        `;
+      });
+    }
+
+    window.onload = displayBooks;
+  </script>
+</body>
+</html>
